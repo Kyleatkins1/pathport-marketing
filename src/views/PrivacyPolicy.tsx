@@ -29,7 +29,7 @@ export const PrivacyPolicy: React.FC = () => {
             <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-medium text-slate-500 dark:text-slate-400">
               <span>Effective Date: November 1, 2026</span>
               <span>•</span>
-              <span>Last Updated: November 1, 2026</span>
+              <span>Last Updated: December 12, 2026</span>
               <span>•</span>
               <span>Applies to Web, iOS &amp; Android Apps</span>
             </div>
@@ -272,7 +272,7 @@ export const PrivacyPolicy: React.FC = () => {
                     </tr>
                     <tr>
                       <td className="py-2.5 px-4 font-semibold text-slate-900 dark:text-white">PostHog, Inc. &amp; Sentry</td>
-                      <td className="py-2.5 px-4">Privacy-scrubbed crash diagnostics and cookie-free feature reliability telemetry (no session recording or document content)</td>
+                      <td className="py-2.5 px-4">Marketing site telemetry on <code className="text-[11px]">getpathport.com</code> (pageviews/pageleave, clicks, heatmaps, dead clicks, rageclicks, Core Web Vitals, error diagnostics, optional surveys/experiments, and masked session replays via first-party <code className="text-[11px]">/ingest</code> proxy), plus first-party cross-subdomain session stitching and privacy-scrubbed feature reliability telemetry in the app (no session recording or document content)</td>
                       <td className="py-2.5 px-4">United States</td>
                     </tr>
                   </tbody>
@@ -328,7 +328,7 @@ export const PrivacyPolicy: React.FC = () => {
                 10. Cookies, Local Storage &amp; Do Not Track
               </h2>
               <p>
-                PathPort uses strictly necessary first-party cookies and browser local storage to maintain your authenticated Clerk session, enforce CSRF protection, and remember your UI preferences (such as dark mode). We do not use third-party cross-site advertising pixels or invasive behavioral tracking cookies, we honor Global Privacy Control (GPC) and Do Not Track browser signals, and you can opt out of cookie-free usage diagnostics at any time under <strong>Settings &rarr; Privacy &amp; Sharing</strong>.
+                PathPort uses strictly necessary first-party cookies and browser local storage to maintain your authenticated Clerk session, enforce CSRF protection, and remember your UI preferences (such as dark mode). On our public marketing website (<code className="text-xs bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">getpathport.com</code>), we also use PostHog routed through a first-party <code className="text-xs bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">/ingest</code> proxy to collect pageview and pageleave metrics, interaction telemetry (clicks, heatmaps, dead clicks, and rageclicks), Core Web Vitals, client-side error diagnostics, optional surveys or feature experiments, and privacy-masked session replays. All form inputs are masked in session replays, autocapture does not capture typed input values or copied text, network request and response bodies are not recorded, and query strings and sensitive identifiers are stripped from captured URLs and referrers. We do not use third-party cross-site advertising pixels or sell personal data, we honor Global Privacy Control (GPC) and Do Not Track browser signals, and inside the PathPort app you can opt out of privacy-scrubbed usage diagnostics at any time under <strong>Settings &rarr; Privacy &amp; Sharing</strong>.
               </p>
             </section>
 

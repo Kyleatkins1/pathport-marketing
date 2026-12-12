@@ -8,6 +8,8 @@
  * - 'certify': PathPort Certify (2027 Certification Board & Issuer Early Access)
  */
 
+import { getPostHogDistinctId } from '../lib/posthog';
+
 export type SignupIntent = 'individual' | 'workplace' | 'certify';
 
 export interface LoopsContactPayload {
@@ -23,6 +25,7 @@ export interface LoopsContactPayload {
   organizationScale?: string;
   primaryNeed?: string;
   primaryState?: string;
+  posthogDistinctId?: string;
 }
 
 export interface LoopsSignupResponse {
@@ -46,6 +49,7 @@ export async function submitToLoopsWaitlist(
       body: JSON.stringify({
         ...payload,
         intent,
+        posthogDistinctId: payload.posthogDistinctId || getPostHogDistinctId(),
         sourcePath:
           payload.sourcePath ||
           (typeof window !== 'undefined' ? window.location.pathname : '/'),

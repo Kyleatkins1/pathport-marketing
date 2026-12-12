@@ -23,6 +23,7 @@ interface SignupRequestBody {
   organizationScale?: string;
   primaryNeed?: string;
   primaryState?: string;
+  posthogDistinctId?: string;
 }
 
 const DEFAULT_INDIVIDUAL_LIST_ID = 'cmstx4t94ey4r0jx5a3psh1cb';
@@ -212,6 +213,7 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
           primaryNeed: body.primaryNeed || '',
           primaryState: body.primaryState || '',
           sourcePath: body.sourcePath || '/',
+          ...(body.posthogDistinctId ? { posthogDistinctId: body.posthogDistinctId } : {}),
         },
       }),
     }).catch((err) => {

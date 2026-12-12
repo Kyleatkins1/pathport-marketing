@@ -1,5 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
+import { trackRenewalCalculatorUsed } from '../lib/posthog';
 import {
   Calculator,
   CheckCircle2,
@@ -160,7 +161,10 @@ export const RenewalCalculator: React.FC<RenewalCalculatorProps> = ({
                     <select
                       id="state-select"
                       value={selectedStateCode}
-                      onChange={(e) => setSelectedStateCode(e.target.value)}
+                      onChange={(e) => {
+                        setSelectedStateCode(e.target.value);
+                        trackRenewalCalculatorUsed('state', e.target.value);
+                      }}
                       className="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 bg-slate-50 text-sm font-bold text-slate-900 focus:outline-none focus:border-[#0D5F57] focus:ring-2 focus:ring-[#0D5F57]/15"
                     >
                       {STATE_RENEWAL_DATA.map((st) => (
@@ -322,7 +326,10 @@ export const RenewalCalculator: React.FC<RenewalCalculatorProps> = ({
                     <select
                       id="cred-select"
                       value={selectedCredCode}
-                      onChange={(e) => setSelectedCredCode(e.target.value)}
+                      onChange={(e) => {
+                        setSelectedCredCode(e.target.value);
+                        trackRenewalCalculatorUsed('national', e.target.value);
+                      }}
                       className="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 bg-slate-50 text-sm font-bold text-slate-900 focus:outline-none focus:border-[#0D5F57] focus:ring-2 focus:ring-[#0D5F57]/15"
                     >
                       {NATIONAL_CREDENTIAL_RULES.map((c) => (

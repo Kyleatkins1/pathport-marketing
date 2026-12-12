@@ -1,4 +1,5 @@
 import type { SignupIntent } from '../services/loops';
+import { trackCtaClick } from './posthog';
 
 export const APP_SIGN_IN_URL = 'https://app.getpathport.com/auth';
 export const APP_SIGN_UP_URL = 'https://app.getpathport.com/auth?signup=true';
@@ -66,6 +67,12 @@ export function triggerLeadModal(arg?: string | OpenModalDetail) {
 
   // Individual V1 is live: take individual users straight to live account signup
   if (detail.intent === 'individual') {
+    trackCtaClick({
+      ctaId: 'individual_signup',
+      ctaLocation: detail.source || detail.persona || 'modal_trigger',
+      destinationHost: 'app.getpathport.com',
+      destinationType: 'app',
+    });
     window.location.href = APP_SIGN_UP_URL;
     return;
   }

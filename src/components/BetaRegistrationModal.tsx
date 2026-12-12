@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   X,
   CheckCircle2,
@@ -18,6 +18,11 @@ import {
   OPEN_MODAL_EVENT,
   type OpenModalDetail,
 } from '../lib/modal-events';
+import {
+  trackLeadFormStarted,
+  trackLeadFormSubmitted,
+  trackLeadModalOpened,
+} from '../lib/posthog';
 
 interface BetaRegistrationModalProps {
   isOpen?: boolean;
@@ -86,10 +91,12 @@ export const BetaRegistrationModal: React.FC<BetaRegistrationModalProps> = ({
 
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
   const [errorMessage, setErrorMessage] = useState('');
+  const formStartedRef = useRef(false);
 
   const isOpen = externalIsOpen !== undefined ? externalIsOpen : internalOpen;
 
   const handleClose = () => {
+    formStartedRef.current = false;
     if (externalOnClose) {
       externalOnClose();
     } else {
@@ -150,6 +157,12 @@ export const BetaRegistrationModal: React.FC<BetaRegistrationModalProps> = ({
         setSourceLabel(detail.source);
       }
 
+      formStartedRef.current = false;
+      trackLeadModalOpened({
+        intent: nextIntent,
+        source: detail.source,
+        primaryState: detail.primaryState,
+      });
       setInternalOpen(true);
     };
 
@@ -216,6 +229,11 @@ export const BetaRegistrationModal: React.FC<BetaRegistrationModalProps> = ({
     });
 
     if (response.success) {
+      trackLeadFormSubmitted({
+        intent,
+        organizationScale: intent !== 'individual' ? organizationScale : undefined,
+        primaryState: primaryState || undefined,
+      });
       setStatus('success');
     } else {
       setStatus('error');
@@ -415,7 +433,16 @@ export const BetaRegistrationModal: React.FC<BetaRegistrationModalProps> = ({
                     </>
                   )}
 
-                  <form onSubmit={handleSubmit} className="mt-5 space-y-3.5">
+                  <form
+                    onSubmit={handleSubmit}
+                    onFocus={() => {
+                      if (!formStartedRef.current) {
+                        formStartedRef.current = true;
+                        trackLeadFormStarted(intent);
+                      }
+                    }}
+                    className="mt-5 space-y-3.5"
+                  >
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div>
                         <label
